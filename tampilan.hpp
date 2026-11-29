@@ -38,3 +38,21 @@ void gambarHuruf(int y, int x, char huruf, int nomorWarna) {
     mvaddch(y, x, huruf);
     attroff(COLOR_PAIR(nomorWarna) | A_BOLD);
 }
+
+int pilihMenu(string judul, vector<string> info, vector<string> opsi,
+              string pesanMenu, int pilihan) {
+    timeout(-1);                     
+    int jumlahInfo = info.size();
+    int jumlahOpsi = opsi.size();
+
+while (true) {
+        erase();                      
+        int y = 3;
+        tulisTengah(y, judul, COLOR_PAIR(6) | A_BOLD);
+        y = y + 2;
+
+        for (int i = 0; i < jumlahInfo; i++) {  
+            tulisTengah(y, info[i]);
+            y++;
+        }
+        y++;
