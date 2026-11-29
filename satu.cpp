@@ -149,3 +149,39 @@ void jalankanLevel(int pilihan) {
         mainLagi = layarHasil(hasil, pesanBuka);
     }
 }
+
+
+void menuLevel() {
+    int kursor = 0;               // pilihan yang sedang disorot
+    string pesanMenu = "";
+
+    while (true) {
+        // Susun daftar pilihan. Level yang belum terbuka diberi tanda [TERKUNCI]
+        vector<string> opsi;
+        for (int i = 0; i < JUMLAH_LEVEL; i++) {
+            string teks = "Level " + to_string(i + 1) + " - " + NAMA_LEVEL[i];
+            if (i >= levelTerbuka) {
+                teks = teks + "  [TERKUNCI]";
+            }
+            opsi.push_back(teks);
+        }
+        opsi.push_back("Kembali");
+
+        vector<string> info;
+        info.push_back("Selesaikan level untuk membuka level berikutnya.");
+
+        int pilihan = pilihMenu("PILIH LEVEL", info, opsi, pesanMenu, kursor);
+        pesanMenu = "";
+
+        if (pilihan == -1 || pilihan == JUMLAH_LEVEL) {
+            return;               // menekan Q atau memilih "Kembali"
+        }
+        kursor = pilihan;
+
+        if (pilihan >= levelTerbuka) {
+            pesanMenu = "Level terkunci! Selesaikan level sebelumnya dulu.";
+        } else {
+            jalankanLevel(pilihan);
+        }
+    }
+}
