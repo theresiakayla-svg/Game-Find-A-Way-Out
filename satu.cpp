@@ -34,4 +34,97 @@ int jumlahBaris = peta.size();
     langkah = 0;
     pesan = "Cari kunci (K), hindari jebakan (X), lalu buka pintu (D)!";
 }
+
+int gerak(int geserBaris, int geserKolom) {
+    
+    int barisBaru = pemainBaris + geserBaris;
+    int kolomBaru = pemainKolom + geserKolom;
+    char tujuan = peta[barisBaru][kolomBaru];     
+
+    
+    if (tujuan == '#') {
+        return LANJUT;
+    }
+
+    
+    if (tujuan == 'D') {
+        if (punyaKunci) {
+            langkah++;
+            return MENANG;
+        }
+        pesan = "Pintu terkunci! Cari kuncinya dulu.";
+        return LANJUT;
+    }
+
+    
+    pemainBaris = barisBaru;
+    pemainKolom = kolomBaru;
+    langkah++;
+
+    if (tujuan == 'X') {
+        return KALAH_JEBAKAN;                    
+    }
+    if (tujuan == 'K') {
+        punyaKunci = true;
+        peta[barisBaru][kolomBaru] = '.';         
+        pesan = "Kunci didapat! Sekarang cari pintu keluar (D).";
+    } else {
+        pesan = "";
+    }
+    return LANJUT;
+}
+
+int mainkanLevel(int level) {
+    siapkanLevel(level);
+
+    time_t mulai = time(NULL);      
+    timeout(100);                   
+
+    while (true) {
+        
+        waktuTerpakai = time(NULL) - mulai;
+        int sisa = WAKTU_LEVEL[level] - waktuTerpakai;
+        if (sisa <= 0) {
+            return KALAH_WAKTU;
+        }
+
+        gambarGame(level, sisa);
+        int tombol = getch();       
+
+        
+        if (tombol == 'p' || tombol == 'P') {
+            time_t mulaiJeda = time(NULL);
+            bool keMenu = layarJeda();
+            mulai = mulai + (time(NULL) - mulaiJeda);   
+            timeout(100);                               
+            if (keMenu) {
+                return KE_MENU;
+            }
+            continue;
+        }
+
+    
+        int geserBaris = 0;
+        int geserKolom = 0;
+        if (tombol == KEY_UP || tombol == 'w' || tombol == 'W') {
+            geserBaris = -1;
+        } else if (tombol == KEY_DOWN || tombol == 's' || tombol == 'S') {
+            geserBaris = 1;
+        } else if (tombol == KEY_LEFT || tombol == 'a' || tombol == 'A') {
+            geserKolom = -1;
+        } else if (tombol == KEY_RIGHT || tombol == 'd' || tombol == 'D') {
+            geserKolom = 1;
+        }
+
+        if (geserBaris == 0 && geserKolom == 0) {
+            continue;            
+        }
+
+
+        int hasil = gerak(geserBaris, geserKolom);
+        if (hasil != LANJUT) {
+            return hasil;         
+        }
+    }
+}
         
