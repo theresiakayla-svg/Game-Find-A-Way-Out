@@ -138,3 +138,43 @@ void gambarGame(int level, int sisa) {
     tulisTengah(jumlahBaris + 6, "Gerak: panah / WASD   |   P: jeda");
     refresh();
 }
+
+bool layarJeda() {
+    timeout(-1);
+    erase();
+    tulisTengah(5, "=== JEDA ===", COLOR_PAIR(6) | A_BOLD);
+    tulisTengah(7, "Waktu dihentikan.");
+    tulisTengah(9, "P: lanjutkan   |   M: kembali ke menu level");
+    refresh();
+
+    while (true) {
+        int tombol = getch();
+        if (tombol == 'p' || tombol == 'P') return false;
+        if (tombol == 'm' || tombol == 'M') return true;
+    }
+}
+
+bool layarHasil(int hasil, string pesanTambahan) {
+    timeout(-1);
+    erase();
+
+    if (hasil == MENANG) {
+        tulisTengah(4, "LEVEL SELESAI!", COLOR_PAIR(3) | A_BOLD);
+    } else if (hasil == KALAH_JEBAKAN) {
+        tulisTengah(4, "GAME OVER - KAMU TERKENA JEBAKAN!", COLOR_PAIR(4) | A_BOLD);
+    } else {
+        tulisTengah(4, "GAME OVER - WAKTU HABIS!", COLOR_PAIR(4) | A_BOLD);
+    }
+
+    tulisTengah(6, "Langkah : " + to_string(langkah));
+    tulisTengah(7, "Waktu   : " + to_string(waktuTerpakai) + " detik");
+    tulisTengah(9, pesanTambahan, COLOR_PAIR(3) | A_BOLD);
+    tulisTengah(11, "R: main lagi   |   Enter: kembali ke menu level");
+    refresh();
+
+    while (true) {
+        int tombol = getch();
+        if (tombol == 'r' || tombol == 'R') return true;
+        if (tombolEnter(tombol)) return false;
+    }
+}
