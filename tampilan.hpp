@@ -5,3 +5,12 @@
 #include "peta.hpp"     
 #include "status.hpp"   
 using namespace std;
+
+void siapkanWarna() {
+    if (has_colors()) {
+        start_color();
+        use_default_colors();                     
+        init_pair(1, COLOR_WHITE,   COLOR_WHITE);  
+        init_pair(2, COLOR_GREEN,   -1);           
+        init_pair(3, COLOR_YELLOW,  -1);          
+        init_pair(4, COLOR_RED,     -1);     
