@@ -127,4 +127,12 @@ int mainkanLevel(int level) {
         }
     }
 }
-        
+
+//menu pilihan level
+void jalankanLevel(int pilihan) {
+    bool mainLagi = true;
+    while (mainLagi) {
+        int hasil = mainkanLevel(pilihan);
+        if (hasil == KE_MENU) {
+            return;
+        }

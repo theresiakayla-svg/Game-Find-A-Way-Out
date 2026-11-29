@@ -15,4 +15,4 @@ bool punyaKunci;
 int langkah;                   
 int waktuTerpakai;             
 string pesan;                  
-int levelTerbuka = 1;    
+int levelTerbuka = 1;   
