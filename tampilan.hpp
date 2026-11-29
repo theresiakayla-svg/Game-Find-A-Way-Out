@@ -18,3 +18,13 @@ void siapkanWarna() {
         init_pair(6, COLOR_CYAN,    -1);          
     }
 }
+
+void tulisTengah(int y, string teks, int atribut = 0) {
+    int lebar = getmaxx(stdscr);         
+    int panjang = teks.size();           
+    int x = (lebar - panjang) / 2;       
+    if (x < 0) x = 0;
+    attron(atribut);
+    mvprintw(y, x, "%s", teks.c_str());
+    attroff(atribut);
+}
