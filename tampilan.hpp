@@ -99,3 +99,42 @@ void gambarGame(int level, int sisa) {
         refresh();
         return;
     }
+ tulisTengah(0, "Level " + to_string(level + 1) + ": " + NAMA_LEVEL[level],
+                COLOR_PAIR(6) | A_BOLD);
+    string kunci = punyaKunci ? "SUDAH" : "belum";
+    tulisTengah(1, "Langkah: " + to_string(langkah) + "   Kunci: " + kunci);
+    tulisTengah(2, "Sisa waktu: " + to_string(sisa) + " detik");
+
+    int geser = (lebar - jumlahKolom) / 2;     
+    for (int r = 0; r < jumlahBaris; r++) {
+        for (int c = 0; c < jumlahKolom; c++) {
+            int y = r + 4;
+            int x = c + geser;
+            char huruf = peta[r][c];
+
+            if (r == pemainBaris && c == pemainKolom) {
+                gambarHuruf(y, x, '@', 2);             
+            } else if (huruf == '#') {
+                if (has_colors()) {
+                    attron(COLOR_PAIR(1));
+                    mvaddch(y, x, ' ');               
+                    attroff(COLOR_PAIR(1));
+                } else {
+                    mvaddch(y, x, '#');                
+                }
+            } else if (huruf == 'K') {
+                gambarHuruf(y, x, 'K', 3);
+            } else if (huruf == 'D') {
+                gambarHuruf(y, x, 'D', 4);
+            } else if (huruf == 'X') {
+                gambarHuruf(y, x, 'X', 5);
+            } else {
+                mvaddch(y, x, ' ');                   
+            }
+        }
+    }
+
+    tulisTengah(jumlahBaris + 5, pesan, COLOR_PAIR(3) | A_BOLD);
+    tulisTengah(jumlahBaris + 6, "Gerak: panah / WASD   |   P: jeda");
+    refresh();
+}
