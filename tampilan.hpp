@@ -56,3 +56,32 @@ while (true) {
             y++;
         }
         y++;
+
+ for (int i = 0; i < jumlahOpsi; i++) {  
+            if (i == pilihan) {
+                tulisTengah(y, "> " + opsi[i] + " <", A_REVERSE);  
+            } else {
+                tulisTengah(y, "  " + opsi[i] + "  ");
+            }
+            y++;
+        }
+
+        y++;
+        tulisTengah(y, pesanMenu, COLOR_PAIR(3) | A_BOLD);
+        tulisTengah(y + 1, "Panah atau W/S: pilih   Enter: oke   Q: kembali");
+        refresh();                    
+
+        int tombol = getch();        
+        if (tombol == KEY_UP || tombol == 'w' || tombol == 'W') {
+            pilihan--;
+            if (pilihan < 0) pilihan = jumlahOpsi - 1;    
+        } else if (tombol == KEY_DOWN || tombol == 's' || tombol == 'S') {
+            pilihan++;
+            if (pilihan >= jumlahOpsi) pilihan = 0;        
+        } else if (tombolEnter(tombol)) {
+            return pilihan;
+        } else if (tombol == 'q' || tombol == 'Q') {
+            return -1;
+        }
+    }
+}
