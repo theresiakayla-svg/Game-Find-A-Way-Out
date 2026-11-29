@@ -142,7 +142,7 @@ void jalankanLevel(int pilihan) {
             if (pilihan == JUMLAH_LEVEL - 1) {
                 pesanBuka = "Selamat! Semua level sudah kamu selesaikan!";
             } else if (pilihan + 1 == levelTerbuka) {
-                levelTerbuka++;     // buka level berikutnya
+                levelTerbuka++;     //ngebuka level berikunya
                 pesanBuka = "Level " + to_string(levelTerbuka) + " terbuka!";
             }
         }
@@ -152,11 +152,11 @@ void jalankanLevel(int pilihan) {
 
 
 void menuLevel() {
-    int kursor = 0;               // pilihan yang sedang disorot
+    int kursor = 0;               
     string pesanMenu = "";
 
     while (true) {
-        // Susun daftar pilihan. Level yang belum terbuka diberi tanda [TERKUNCI]
+        //level yang belum kebuka dikasihh tanda [terkunci]
         vector<string> opsi;
         for (int i = 0; i < JUMLAH_LEVEL; i++) {
             string teks = "Level " + to_string(i + 1) + " - " + NAMA_LEVEL[i];
@@ -174,7 +174,7 @@ void menuLevel() {
         pesanMenu = "";
 
         if (pilihan == -1 || pilihan == JUMLAH_LEVEL) {
-            return;               // menekan Q atau memilih "Kembali"
+            return;       //tekan Q atau millih "kembali" 
         }
         kursor = pilihan;
 
@@ -184,4 +184,34 @@ void menuLevel() {
             jalankanLevel(pilihan);
         }
     }
+}
+
+int main() {
+    initscr();             
+    cbreak();              
+    noecho();              
+    curs_set(0);           
+    keypad(stdscr, TRUE);  
+    siapkanWarna();
+
+    while (true) {
+        vector<string> info;
+        info.push_back("Ambil kunci (K), hindari jebakan (X), lalu masuk ke pintu (D)!");
+        info.push_back("Terkena jebakan atau kehabisan waktu = GAME OVER.");
+        info.push_back("Gerak: panah / WASD        Jeda: P");
+
+        vector<string> opsi;
+        opsi.push_back("Mulai Game");
+        opsi.push_back("Keluar");
+
+        int pilihan = pilihMenu("F I N D   T H E   E X I T", info, opsi, "", 0);
+        if (pilihan == 0) {
+            menuLevel();
+        } else {
+            break;         
+        }
+    }
+
+    endwin();              
+    return 0;
 }
