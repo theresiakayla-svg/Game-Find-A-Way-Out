@@ -28,3 +28,7 @@ void tulisTengah(int y, string teks, int atribut = 0) {
     mvprintw(y, x, "%s", teks.c_str());
     attroff(atribut);
 }
+
+bool tombolEnter(int tombol) {
+    return tombol == '\n' || tombol == '\r' || tombol == KEY_ENTER;
+}
