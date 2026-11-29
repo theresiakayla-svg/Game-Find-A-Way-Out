@@ -61,7 +61,7 @@ int gerak(int geserBaris, int geserKolom) {
     pemainKolom = kolomBaru;
     langkah++;
 
-    if (tujuan == 'X') {
+    if (tujuan == 'X') {        //kena jebakan langsung game over
         return KALAH_JEBAKAN;                    
     }
     if (tujuan == 'K') {
@@ -104,7 +104,7 @@ int mainkanLevel(int level) {
         }
 
     
-        int geserBaris = 0;
+        int geserBaris = 0; //ngubah tombol jadi arah
         int geserKolom = 0;
         if (tombol == KEY_UP || tombol == 'w' || tombol == 'W') {
             geserBaris = -1;
@@ -186,12 +186,15 @@ void menuLevel() {
     }
 }
 
+
+//program utamaa 
+
 int main() {
     initscr();             
     cbreak();              
     noecho();              
-    curs_set(0);           
-    keypad(stdscr, TRUE);  
+    curs_set(0);    // nyembunyiin kursor        
+    keypad(stdscr, TRUE);  //aktifin tombol panah laptop
     siapkanWarna();
 
     while (true) {
@@ -208,7 +211,7 @@ int main() {
         if (pilihan == 0) {
             menuLevel();
         } else {
-            break;         
+            break;         //pilih "Keluar" atau nekan Q
         }
     }
 
