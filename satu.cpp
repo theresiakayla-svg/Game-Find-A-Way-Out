@@ -136,3 +136,16 @@ void jalankanLevel(int pilihan) {
         if (hasil == KE_MENU) {
             return;
         }
+
+        string pesanBuka = "";
+        if (hasil == MENANG) {
+            if (pilihan == JUMLAH_LEVEL - 1) {
+                pesanBuka = "Selamat! Semua level sudah kamu selesaikan!";
+            } else if (pilihan + 1 == levelTerbuka) {
+                levelTerbuka++;     // buka level berikutnya
+                pesanBuka = "Level " + to_string(levelTerbuka) + " terbuka!";
+            }
+        }
+        mainLagi = layarHasil(hasil, pesanBuka);
+    }
+}
