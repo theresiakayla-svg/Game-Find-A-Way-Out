@@ -32,3 +32,9 @@ void tulisTengah(int y, string teks, int atribut = 0) {
 bool tombolEnter(int tombol) {
     return tombol == '\n' || tombol == '\r' || tombol == KEY_ENTER;
 }
+
+void gambarHuruf(int y, int x, char huruf, int nomorWarna) {
+    attron(COLOR_PAIR(nomorWarna) | A_BOLD);
+    mvaddch(y, x, huruf);
+    attroff(COLOR_PAIR(nomorWarna) | A_BOLD);
+}
