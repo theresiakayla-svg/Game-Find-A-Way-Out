@@ -85,3 +85,17 @@ while (true) {
         }
     }
 }
+
+void gambarGame(int level, int sisa) {
+    erase();
+
+    int tinggi, lebar;
+    getmaxyx(stdscr, tinggi, lebar);          
+    int jumlahBaris = peta.size();
+    int jumlahKolom = peta[0].size();
+
+    if (tinggi < jumlahBaris + 7 || lebar < 46) {
+        mvprintw(0, 0, "Terminal terlalu kecil, perbesar dulu.");
+        refresh();
+        return;
+    }
