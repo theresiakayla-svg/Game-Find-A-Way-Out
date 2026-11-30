@@ -7,7 +7,7 @@ const int JUMLAH_LEVEL = 3;
 
 const string NAMA_LEVEL[JUMLAH_LEVEL] = { "Pemanasan", "Lorong Berliku", "Labirin Sesat" };
 
-const int WAKTU_LEVEL[JUMLAH_LEVEL] = { 180, 150, 240 };
+const int WAKTU_LEVEL[JUMLAH_LEVEL] = { 60, 100, 120 };
 
 const vector<string> PETA_1 = {
     "#####################",
